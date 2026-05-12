@@ -1,0 +1,26 @@
+[Unit]
+Description=SES Sidecar SMTP to AWS SES bridge
+Documentation=https://github.com/QuentinBtd/ses-sidecar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ses-sidecar
+Group=ses-sidecar
+EnvironmentFile=-/etc/ses-sidecar/ses-sidecar.env
+ExecStart=/usr/local/bin/ses-sidecar
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
